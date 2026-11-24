@@ -1,5 +1,6 @@
 import pygame, random
 import sistemas.acoes_musics as action_music
+import entidades.boss as action_boss
 
 def atualizar_windows(game, resposta=False):
     pygame.display.flip()
@@ -17,7 +18,7 @@ def atualizar_windows(game, resposta=False):
         game.enemy_status.level += 0.5
 
         # fase normal
-        if game.enemy_status.level % 3 != 0:
+        if (game.enemy_status.level % 3 != 0 and game.enemy_status.level % 5 != 0):
             game.Enemy = pygame.Rect(random.randrange(50, 451, 50), random.randrange(50, 401, 50), 50, 50)
             game.enemy_status.life = 10 * game.enemy_status.level
 
@@ -52,6 +53,9 @@ def atualizar_windows(game, resposta=False):
 
     if game.enemy_status.level % 3 == 0:
         pygame.draw.rect(game.window, game.npc_status.color, game.Npc)
+    
+    elif game.enemy_status.level % 5 == 0:
+        action_boss.atualizar_boss(game)
 
     elif game.enemy_status.life > 0:
         pygame.draw.rect(game.window, game.enemy_status.color, game.Enemy)
