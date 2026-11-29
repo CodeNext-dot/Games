@@ -2,10 +2,14 @@ import pygame
 import sistemas.acoes_enemy as enemy_actions
 import sistemas.acoes_npc as npc_actions
 import sistemas.acoes_musics as action_music
+import entidades.boss as boss_actions
 
 def receber_resposta(resposta, game):
     if(game.enemy_status.life > 0):
         enemy_actions.receber_inimigo(game)
+
+    elif(game.boss_status.life > 0):
+        boss_actions.ataque_boss(game)
 
 
     if (resposta == 'w') or (resposta == 'a') or (resposta == 's') or (resposta == 'd'):
@@ -34,6 +38,19 @@ def receber_resposta(resposta, game):
                 game.Player.move_ip(0, 50)
 
                 game.player_status.life -= 10
+                
+                if(game.player_status.life <= 0):
+                    print("\033[91m VOCÊ MORREU \033[0m")
+                    game.running = False
+
+        if(game.Player.colliderect(game.Boss)):
+            if(game.boss_status.life > 0):
+                action_music.som_ataque()
+
+                print("\033[91mVocê atingiu o Boss! -5 vida\033[0m")
+                game.Player.move_ip(0, 50)
+
+                game.player_status.life -= 5
                 
                 if(game.player_status.life <= 0):
                     print("\033[91m VOCÊ MORREU \033[0m")
@@ -70,7 +87,7 @@ def receber_resposta(resposta, game):
 
         else:
             
-            pygame.draw.rect(game.window, (255, 120, 120), player_acao)
+            pygame.draw.rect(game.window, game.player_status.color, player_acao)
 
             # verifica se ataque bateu no inimigo
             if (player_acao.colliderect(game.Enemy)) and (game.enemy_status.life > 0):
@@ -82,3 +99,13 @@ def receber_resposta(resposta, game):
                 if(game.enemy_status.life <= 0):
                     print("inimigo morreu")
                     game.player_status.money += 5.00 * game.enemy_status.level
+
+            if (player_acao.colliderect(game.Boss)) and (game.boss_status.life > 0):
+                    action_music.som_ataque()
+    
+                    print(f"O ataque acertou o boss!")
+                    game.boss_status.life -= game.player_status.damage
+    
+                    if(game.boss_status.life <= 0):
+                        print("boss morreu")
+                        game.player_status.money += 5.00 * game.boss_status.level

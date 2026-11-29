@@ -1,17 +1,26 @@
 import pygame, threading
+musica_atual = "none"
+
+def musicas(musica):
+    global musica_atual
+
+    if(musica == musica_atual):
+        pass
+    else:
+        musica_atual = musica
+        pygame.mixer.music.load(musica)
+        pygame.mixer.music.set_volume(0.3)
+        pygame.mixer.music.play(-1)
+
 
 def musica_menu():
-    pygame.mixer.music.load("utilidades/assets/sounds/SwitchWithMeTheme.ogg")
-    pygame.mixer.music.set_volume(0.3)
-    pygame.mixer.music.play(-1)
+    musicas("utilidades/assets/sounds/SwitchWithMeTheme.ogg")
 
 def musica_ambiente():
-    pygame.mixer.music.load("utilidades/assets/sounds/PitcherPerfectTheme.ogg")
-    pygame.mixer.music.set_volume(0.3)
-    pygame.mixer.music.play(-1)
+    musicas("utilidades/assets/sounds/PitcherPerfectTheme.ogg")
 
 def musica_boss():
-    pass
+    musicas("utilidades/assets/sounds/HaroldParanormalInstigatorTheme.ogg")
 
 def som_ataque():
     som = pygame.mixer.Sound("utilidades/assets/sounds/ataque.ogg")

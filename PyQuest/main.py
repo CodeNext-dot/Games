@@ -13,32 +13,27 @@ window = pygame.display.set_mode((500, 600))
 clock = pygame.time.Clock()
 
 # classes
-player_status = game_classes.Player_status()
-enemy_status = game_classes.Enemy_status()
 resposta_status = game_classes.GameData()
-npc_status = game_classes.Npc_status()
-
-# objetos
-Player = pygame.Rect(window.get_width() / 2, window.get_height() - 50, 50, 50)
-Enemy = pygame.Rect(random.randrange(50, 451, 50), random.randrange(50, 401, 50), 50, 50)
-Npc = pygame.Rect(0, 0, 50, 50)
 
 # agrupamento
 class Game:
-    def __init__(self, window, player_status, enemy_status, npc_status, Player, Enemy, Npc):
+    def __init__(self, window):
         self.window = window
-        self.player_status = player_status
-        self.enemy_status = enemy_status
-        self.npc_status = npc_status
-        self.Player = Player
-        self.Enemy = Enemy
-        self.Npc = Npc
+        self.player_status = game_classes.Player_status()
+        self.enemy_status = game_classes.Enemy_status()
+        self.npc_status = game_classes.Npc_status()
+        self.boss_status = game_classes.Boss_status()
+        self.Player = pygame.Rect(window.get_width() / 2, window.get_height() - 50, 50, 50)
+        self.Enemy = pygame.Rect(random.randrange(50, 451, 50), random.randrange(50, 401, 50), 50, 50)
+        self.Npc = pygame.Rect(0, 0, 50, 50)
+        self.Boss = pygame.Rect(150, 200, 200, 200)
         self.running = True
-game = Game(window, player_status, enemy_status, npc_status, Player, Enemy, Npc)
+game = Game(window)
+
 
 # função da janela 2
 def prompt_acoes():
-    action_prompt.receber_input(resposta_status, game.player_status)
+    action_prompt.receber_input(resposta_status, game.player_status, game)
 threading.Thread(target=prompt_acoes, daemon=True).start()
 
 # função principal

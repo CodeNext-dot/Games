@@ -44,4 +44,4 @@ def receber_inimigo(game):
             game.running = False
 
     # Desenha o ataque
-    pygame.draw.rect(game.window, (255, 120, 120), enemy_acao)
+    pygame.draw.rect(game.window, (128, 0, 128), enemy_acao)
