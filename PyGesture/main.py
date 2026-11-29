@@ -1,57 +1,59 @@
-# pip install cvzone opencv-python mediapipe
+# pip install cvzone opencv-python mediapipe requests
 
+import functions.text as FunText
+import functions.game_st as funIA
 import cv2
 from cvzone.HandTrackingModule import HandDetector
 
-camera = cv2.VideoCapture(0)
+class Project():
+    def __init__(self):
+        self.contador = 0
+        self.camera = cv2.VideoCapture(0)
+        self.detector = HandDetector(maxHands=2, detectionCon=0.7)
+        self.frame = None
+        self.play = True
+        self.start_game = False
 
-detector = HandDetector(
-    maxHands=2,
-    detectionCon=0.7
-)
+project = Project()
 
 while True:
-    ret, frame = camera.read()
-
+    ret, project.frame = project.camera.read()
+    project.frame = cv2.flip(project.frame, 1)
+        
     if not ret:
         break
 
-    hands, frame = detector.findHands(frame)
+    project.hands, project.frame = project.detector.findHands(project.frame)
 
-    # coloca um texto na tela
-    def tela_texto(text):
-        cv2.putText(
-            frame,
-            text,
-            (50, 50),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            1,
-            (0, 255, 0),
-            2
-        )
+    if project.start_game:
+        if project.contador == 0:
+            FunText.tela_texto("Prepare sua jogada!", project)
+        
+        if (len(project.hands) == 0) or project.contador != 0:
+            project.contador += 1
 
-    if hands:
-        p_dedos = [hands[0]["lmList"][i][1] for i in [8, 12, 16, 20]]
-        m_dedos = [hands[0]["lmList"][i][1] for i in [6, 10, 14, 18]]
+            if project.contador < 20:
+                FunText.tela_texto(f"3..", project)
+            elif project.contador < 40:
+                FunText.tela_texto(f"2..", project)
+            elif project.contador < 60:
+                FunText.tela_texto(f"1..", project)
+            elif project.contador < 65:
+                FunText.tela_texto(f"JÁ!", project)
+            else:
+                funIA.game(project)
 
+    if project.play:
+        FunText.tela_texto("Prepare-se! Levante as mãos!", project)
+        
+        if len(project.hands) > 1:
+            project.play = False
+            project.start_game = True
+    
+    cv2.imshow("PyGesture", project.frame)
 
-        if all(m < p for m, p in zip(m_dedos, p_dedos)):
-            tela_texto("pedra")
-
-        elif all(m > p for m, p in zip(m_dedos, p_dedos)):
-            tela_texto("papel")
-
-        elif (all(m > p for m, p in zip(m_dedos[:2], p_dedos[:2])) and
-            all(m < p for m, p in zip(m_dedos[2:], p_dedos[2:]))):
-            tela_texto("tesoura")
-
-    else:
-        tela_texto("Aguardando jogador...")
-
-    cv2.imshow("PyGesture", frame)
-
-    if cv2.waitKey(1) == 27:
+    if cv2.waitKey(16) == 27:
         break
 
-camera.release()
+project.camera.release()
 cv2.destroyAllWindows()
