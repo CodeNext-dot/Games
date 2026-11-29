@@ -25,11 +25,11 @@ A Rock, Paper, Scissors game that uses your webcam to recognize hand gestures an
 
 **Preview**
 
-<!-- Add your PyGesture screenshots or GIF below 
+<!-- Add your PyGesture screenshots or GIF below -->
 <p align="center">
-  <img src="images/pygesture-preview.gif" width="80%" alt="PyGesture gameplay preview">
+  <img src="imagens/PyGesture_DetecçãodeGestos.png" width="80%" alt="PyGesture - Detecção de gestos">
 </p>
--->
+
 [**→ View PyGesture**](https://github.com/CodeNext-dot/Games/tree/main/PyGesture)
 
 ---
