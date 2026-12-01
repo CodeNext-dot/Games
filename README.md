@@ -52,11 +52,11 @@ Progress through increasingly difficult stages, defeat enemies, encounter shop N
 
 **Preview**
 
-<!-- Add your PyQuest screenshots or GIF below 
+<!-- Add your PyQuest screenshots or GIF below -->
 <p align="center">
-  <img src="images/pyquest-preview.gif" width="80%" alt="PyQuest gameplay preview">
+  <img src="imagens/PyQuest_ Pixelada.png" width="80%" alt="PyQuest gameplay preview">
 </p>
--->
+
 [**→ View PyQuest**](https://github.com/CodeNext-dot/Games/tree/main/PyQuest)
 
 ---
